@@ -1,9 +1,18 @@
 const express = require("express");
 const router = express.Router();
+const Product = require("../models/Product");
 
-// Example route — you can modify this later
-router.get("/", (req, res) => {
-  res.json([{ name: "Sample Product", price: 100 }]);
+// ✅ GET all products
+router.get("/", async (req, res) => {
+  try {
+    const products = await Product.find();
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 });
 
-module.exports = router;
+module.exports = router; // ✅ Correct export
+
+
+

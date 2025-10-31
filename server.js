@@ -1,24 +1,36 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config();
-
-const app = express();
-app.use(express.json());
-app.use(cors());
-
-// ✅ Import product routes
+const dotenv = require("dotenv");
 const productRoutes = require("./routes/productRoutes");
 
-// ✅ Use routes
-app.use("/products", productRoutes);
-const PORT = process.env.PORT || 5000;
+dotenv.config();
+const app = express();
 
+// ✅ Middlewares
+app.use(cors());
+app.use(express.json());
+
+// ✅ API route for products
+app.use("/api/products", productRoutes);
+
+// ✅ Root route for testing
+app.get("/", (req, res) => {
+  res.send("✅ Backend is running successfully!");
+});
+
+// ✅ MongoDB Connection
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("✅ MongoDB connected successfully");
-    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
-  })
-  .catch((error) => console.log("❌ MongoDB connection error:", error));
+  .then(() => console.log("✅ MongoDB connected successfully"))
+  .catch((err) => console.log("❌ MongoDB connection error:", err));
+
+// ✅ Start the server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
+
+
+
+
+
 
